@@ -21,13 +21,16 @@
             background-color: #0f172a; /* 태블릿 외부 배경 (PC에서 볼 때 키오스크 비율 강조) */
             margin: 0;
             padding: 0;
-            overflow: hidden;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            overflow-y: auto;
         }
 
         /* 세로형 키오스크 컨테이너 비율 및 반응형 처리 */
         .kiosk-frame {
             width: 100%;
-            height: 100dvh;
+            min-height: 100dvh;
+            height: auto;
             max-width: 680px; /* 세로형 태블릿 비율 유지 */
             margin: 0 auto;
             background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
@@ -35,7 +38,6 @@
             flex-direction: column;
             position: relative;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            overflow: hidden;
         }
 
         /* 화면 전환 애니메이션 */
@@ -43,11 +45,43 @@
             display: none;
             flex: 1;
             flex-direction: column;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: calc(1rem + env(safe-area-inset-bottom));
             animation: fadeInSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         .step-screen.active {
             display: flex;
+        }
+
+        /* 모바일 세로 화면(높이 820px 이하) 컴팩트 최적화 */
+        @media (max-height: 820px) {
+            .compact-header {
+                padding-top: 0.625rem !important;
+                padding-bottom: 0.625rem !important;
+            }
+            .compact-section {
+                padding-top: 0.875rem !important;
+                padding-bottom: calc(0.875rem + env(safe-area-inset-bottom)) !important;
+            }
+            .compact-title {
+                font-size: 1.45rem !important;
+                line-height: 1.3 !important;
+            }
+            .compact-preview {
+                min-height: 165px !important;
+                max-height: 215px !important;
+            }
+            .compact-illustration {
+                height: 14.5rem !important;
+                padding: 1rem !important;
+            }
+            .compact-cta {
+                padding-top: 0.95rem !important;
+                padding-bottom: 0.95rem !important;
+                font-size: 1.15rem !important;
+            }
         }
 
         @keyframes fadeInSlide {
@@ -118,7 +152,7 @@
     <div class="kiosk-frame" id="kioskContainer">
 
         <!-- 상단 공항 헤더 및 네비게이션 바 -->
-        <header class="bg-[#0B2447] text-white px-5 py-4 flex items-center justify-between shadow-md z-20 shrink-0">
+        <header class="compact-header sticky top-0 bg-[#0B2447] text-white px-5 py-4 flex items-center justify-between shadow-md z-20 shrink-0">
             <!-- 좌측: 이전 버튼 -->
             <div class="w-24 flex justify-start">
                 <button id="btnPrev" onclick="goPrev()" 
@@ -159,37 +193,37 @@
         </div>
 
         <!-- ==================== STEP 1: 메인 시작 화면 ==================== -->
-        <main id="step-1" class="step-screen active justify-between p-6 sm:p-10">
+        <main id="step-1" class="step-screen active compact-section justify-between p-5 sm:p-10">
             <!-- 상단 환영 문구 -->
-            <div class="mt-4 sm:mt-8 text-center">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-100 text-blue-800 text-xs sm:text-sm font-bold mb-4">
+            <div class="mt-2 sm:mt-8 text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-100 text-blue-800 text-xs sm:text-sm font-bold mb-3">
                     <span class="w-2 h-2 rounded-full bg-blue-600 animate-ping"></span>
                     셀프 수하물 정리 서비스
                 </div>
-                <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight tracking-tight">
+                <h1 class="compact-title text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight tracking-tight">
                     환영합니다<br>
                     <span class="text-blue-700">한마음공항</span>입니다
                 </h1>
-                <p class="text-slate-500 mt-3 text-base sm:text-lg font-medium">
+                <p class="text-slate-500 mt-2 text-sm sm:text-lg font-medium">
                     원하시는 서비스를 아래에서 선택해 주세요.
                 </p>
             </div>
 
             <!-- 중앙 메인 액션 카드 ('짐 비우기') -->
-            <div class="my-auto py-4">
+            <div class="my-auto py-3">
                 <button onclick="goToStep(2)" 
-                    class="w-full group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B2447] via-[#19376D] to-[#1d4ed8] p-8 sm:p-10 text-white shadow-2xl shadow-blue-900/25 hover:shadow-blue-900/40 active:scale-[0.98] transition-all duration-200 flex flex-col items-center justify-center text-center border border-white/10">
+                    class="w-full group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B2447] via-[#19376D] to-[#1d4ed8] p-6 sm:p-10 text-white shadow-2xl shadow-blue-900/25 hover:shadow-blue-900/40 active:scale-[0.98] transition-all duration-200 flex flex-col items-center justify-center text-center border border-white/10">
                     <!-- 배경 장식 원 -->
                     <div class="absolute -right-10 -top-10 w-44 h-44 bg-white/5 rounded-full pointer-events-none"></div>
                     <div class="absolute -left-10 -bottom-10 w-36 h-36 bg-sky-400/10 rounded-full pointer-events-none"></div>
 
-                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white/15 backdrop-blur-md flex items-center justify-center mb-6 group-hover:scale-105 transition-transform shadow-inner border border-white/20">
-                        <i data-lucide="luggage" class="w-14 h-14 sm:w-16 sm:h-16 text-sky-300"></i>
+                    <div class="w-20 h-20 sm:w-28 sm:h-28 rounded-3xl bg-white/15 backdrop-blur-md flex items-center justify-center mb-4 sm:mb-6 group-hover:scale-105 transition-transform shadow-inner border border-white/20">
+                        <i data-lucide="luggage" class="w-12 h-12 sm:w-16 sm:h-16 text-sky-300"></i>
                     </div>
-                    <span class="text-3xl sm:text-4xl font-black tracking-tight mb-2">짐 비우기</span>
-                    <span class="text-sky-200 text-sm sm:text-base font-medium">기내 반입 제한 물품 및 수하물 비우기</span>
+                    <span class="text-2xl sm:text-4xl font-black tracking-tight mb-1.5">짐 비우기</span>
+                    <span class="text-sky-200 text-xs sm:text-base font-medium">기내 반입 제한 물품 및 수하물 비우기</span>
 
-                    <div class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#0B2447] font-bold text-sm sm:text-base shadow-md">
+                    <div class="mt-4 sm:mt-6 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white text-[#0B2447] font-bold text-sm sm:text-base shadow-md">
                         <span>터치하여 시작하기</span>
                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </div>
@@ -197,7 +231,7 @@
             </div>
 
             <!-- 하단 안내 및 저장된 녹음/촬영 기록함 버튼 -->
-            <div class="flex flex-col items-center gap-3 pb-2">
+            <div class="flex flex-col items-center gap-2 pb-1">
                 <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-400">
                     <i data-lucide="info" class="w-4 h-4"></i>
                     <span>화면의 버튼을 터치하여 안내에 따라 진행해 주세요.</span>
@@ -212,22 +246,22 @@
         </main>
 
         <!-- ==================== STEP 2: 티켓 투입 안내 ==================== -->
-        <section id="step-2" class="step-screen justify-between p-6 sm:p-10">
-            <div class="text-center mt-4">
-                <span class="inline-block px-3.5 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold mb-3">STEP 01 · 일회용 사용권 확인</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
+        <section id="step-2" class="step-screen compact-section justify-between p-5 sm:p-10">
+            <div class="text-center mt-2">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold mb-2">STEP 01 · 일회용 사용권 확인</span>
+                <h2 class="compact-title text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
                     티켓을 투입해 주십시오
                 </h2>
-                <p class="text-slate-500 mt-2 text-base sm:text-lg">
+                <p class="text-slate-500 mt-1.5 text-sm sm:text-lg">
                     하단 티켓 투입구에 키오스크 일회용 사용권을 넣어주세요.
                 </p>
             </div>
 
             <!-- 티켓 투입 일러스트 영역 -->
-            <div class="my-auto flex flex-col items-center justify-center">
-                <div class="relative w-64 h-72 sm:w-72 sm:h-80 bg-white rounded-3xl shadow-xl border border-slate-200/80 flex flex-col items-center justify-between p-6">
+            <div class="my-auto py-3 flex flex-col items-center justify-center">
+                <div class="compact-illustration relative w-64 h-72 sm:w-72 sm:h-80 bg-white rounded-3xl shadow-xl border border-slate-200/80 flex flex-col items-center justify-between p-5">
                     <!-- 움직이는 키오스크 일회용 사용권 그래픽 -->
-                    <div class="w-48 h-32 bg-gradient-to-br from-[#0B2447] via-blue-700 to-sky-500 rounded-2xl p-4 text-white shadow-lg animate-ticket flex flex-col justify-between relative overflow-hidden border border-sky-300/30">
+                    <div class="w-48 h-28 sm:h-32 bg-gradient-to-br from-[#0B2447] via-blue-700 to-sky-500 rounded-2xl p-3.5 sm:p-4 text-white shadow-lg animate-ticket flex flex-col justify-between relative overflow-hidden border border-sky-300/30">
                         <!-- 좌우 티켓 펀칭 홈 디테일 -->
                         <div class="absolute -left-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-white"></div>
                         <div class="absolute -right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-white"></div>
@@ -272,9 +306,9 @@
             </div>
 
             <!-- 하단 완료 버튼 -->
-            <div class="pb-2">
+            <div class="sticky bottom-0 pt-2 pb-1 bg-gradient-to-t from-[#eff6ff] via-[#eff6ff]/95 to-transparent z-10">
                 <button onclick="goToStep(3)" 
-                    class="w-full py-5 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white text-xl sm:text-2xl font-bold shadow-lg shadow-blue-600/30 transition flex items-center justify-center gap-2">
+                    class="compact-cta w-full py-4 sm:py-5 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white text-xl sm:text-2xl font-bold shadow-lg shadow-blue-600/30 transition flex items-center justify-center gap-2">
                     <span>완료</span>
                     <i data-lucide="check-circle-2" class="w-6 h-6"></i>
                 </button>
@@ -282,33 +316,33 @@
         </section>
 
         <!-- ==================== STEP 3: 짐 비우는 사유 녹음 / 촬영 ==================== -->
-        <section id="step-3" class="step-screen justify-between p-6 sm:p-8">
-            <div class="text-center mt-1">
-                <span class="inline-block px-3.5 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold mb-2">STEP 02 · 사유 기록</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
+        <section id="step-3" class="step-screen compact-section justify-between p-5 sm:p-8">
+            <div class="text-center mt-0.5 shrink-0">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold mb-1.5">STEP 02 · 사유 기록</span>
+                <h2 class="compact-title text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
                     짐을 비우는 사유를<br>말씀해 주십시오
                 </h2>
-                <p class="text-slate-500 mt-1.5 text-sm sm:text-base">
+                <p class="text-slate-500 mt-1 text-xs sm:text-base">
                     녹음 또는 촬영 방식을 선택한 후 <strong>시작</strong> 버튼을 눌러주세요.
                 </p>
             </div>
 
             <!-- 기록 방식 선택 탭 (영상 촬영 vs 음성 녹음) -->
-            <div class="grid grid-cols-2 gap-2.5 bg-slate-200/80 p-1.5 rounded-2xl my-3 shrink-0" id="modeSelector">
+            <div class="grid grid-cols-2 gap-2 bg-slate-200/80 p-1 rounded-2xl my-2.5 shrink-0" id="modeSelector">
                 <button type="button" id="modeVideoBtn" onclick="setRecordMode('video')" 
-                    class="py-2.5 px-3 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition bg-white text-blue-700 shadow-sm">
+                    class="py-2 px-3 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition bg-white text-blue-700 shadow-sm">
                     <i data-lucide="video" class="w-4 h-4"></i>
                     <span>영상 촬영</span>
                 </button>
                 <button type="button" id="modeAudioBtn" onclick="setRecordMode('audio')" 
-                    class="py-2.5 px-3 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition text-slate-600 hover:text-slate-900">
+                    class="py-2 px-3 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition text-slate-600 hover:text-slate-900">
                     <i data-lucide="mic" class="w-4 h-4"></i>
                     <span>음성 녹음</span>
                 </button>
             </div>
 
             <!-- 프리뷰 / 녹음 상태 뷰포트 -->
-            <div class="relative flex-1 min-h-[220px] bg-slate-900 rounded-3xl overflow-hidden shadow-inner border-2 border-slate-200 flex flex-col items-center justify-center my-1">
+            <div class="compact-preview relative flex-1 min-h-[180px] max-h-[340px] bg-slate-900 rounded-3xl overflow-hidden shadow-inner border-2 border-slate-200 flex flex-col items-center justify-center my-1">
                 <!-- 카메라 실시간 비디오 프리뷰 -->
                 <video id="cameraPreview" autoplay muted playsinline class="w-full h-full object-cover"></video>
 
@@ -342,15 +376,15 @@
             </div>
 
             <!-- 하단 시작 / 종료 버튼 -->
-            <div class="pt-3 pb-1 shrink-0">
+            <div class="sticky bottom-0 pt-2.5 pb-1 bg-gradient-to-t from-[#eff6ff] via-[#eff6ff]/95 to-transparent shrink-0 z-10">
                 <button id="btnStartRecord" onclick="startRecording()" 
-                    class="w-full py-5 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white text-xl sm:text-2xl font-bold shadow-lg shadow-blue-600/30 transition flex items-center justify-center gap-2.5">
+                    class="compact-cta w-full py-4 sm:py-5 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white text-xl sm:text-2xl font-bold shadow-lg shadow-blue-600/30 transition flex items-center justify-center gap-2.5">
                     <span class="w-3.5 h-3.5 rounded-full bg-white"></span>
                     <span>시작</span>
                 </button>
 
                 <button id="btnStopRecord" onclick="stopRecording()" 
-                    class="hidden w-full py-5 rounded-2xl bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white text-xl sm:text-2xl font-bold shadow-lg shadow-rose-600/30 transition flex items-center justify-center gap-2.5">
+                    class="compact-cta hidden w-full py-4 sm:py-5 rounded-2xl bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white text-xl sm:text-2xl font-bold shadow-lg shadow-rose-600/30 transition flex items-center justify-center gap-2.5">
                     <i data-lucide="square" class="w-6 h-6 fill-current"></i>
                     <span>종료</span>
                 </button>
@@ -396,20 +430,20 @@
         </section>
 
         <!-- ==================== STEP 6: 투입구에 짐 비우기 안내 ==================== -->
-        <section id="step-6" class="step-screen justify-between p-6 sm:p-10">
-            <div class="text-center mt-4">
-                <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-3">STEP 04 · 수하물 투입</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
+        <section id="step-6" class="step-screen compact-section justify-between p-5 sm:p-10">
+            <div class="text-center mt-2">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-2">STEP 04 · 수하물 투입</span>
+                <h2 class="compact-title text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
                     투입구에 짐을 비워주십시오
                 </h2>
-                <p class="text-slate-500 mt-2 text-base sm:text-lg">
+                <p class="text-slate-500 mt-1.5 text-sm sm:text-lg">
                     아래 개방된 투입구 안으로 물품을 넣은 뒤<br><strong>완료</strong> 버튼을 눌러주세요.
                 </p>
             </div>
 
             <!-- 투입구 오픈 그래픽 -->
-            <div class="my-auto flex flex-col items-center justify-center">
-                <div class="w-64 h-72 sm:w-72 sm:h-80 bg-white rounded-3xl shadow-xl border border-slate-200 p-6 flex flex-col items-center justify-between">
+            <div class="my-auto py-3 flex flex-col items-center justify-center">
+                <div class="compact-illustration w-64 h-72 sm:w-72 sm:h-80 bg-white rounded-3xl shadow-xl border border-slate-200 p-5 flex flex-col items-center justify-between">
                     <div class="flex flex-col items-center">
                         <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-2">
                             <i data-lucide="package-open" class="w-9 h-9"></i>
@@ -429,9 +463,9 @@
             </div>
 
             <!-- 완료 버튼 -->
-            <div class="pb-2">
+            <div class="sticky bottom-0 pt-2 pb-1 bg-gradient-to-t from-[#eff6ff] via-[#eff6ff]/95 to-transparent z-10">
                 <button onclick="goToStep(7)" 
-                    class="w-full py-5 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white text-xl sm:text-2xl font-bold shadow-lg shadow-blue-600/30 transition flex items-center justify-center gap-2">
+                    class="compact-cta w-full py-4 sm:py-5 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white text-xl sm:text-2xl font-bold shadow-lg shadow-blue-600/30 transition flex items-center justify-center gap-2">
                     <span>완료</span>
                     <i data-lucide="check-circle-2" class="w-6 h-6"></i>
                 </button>
